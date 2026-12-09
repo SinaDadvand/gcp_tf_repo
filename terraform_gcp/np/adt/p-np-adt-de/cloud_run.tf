@@ -52,10 +52,15 @@ resource "google_cloud_run_v2_service" "soundboard_app_fb_adt" {
         value = "${var.project_id}.firebaseapp.com" # Evaluates to p-np-adt-de.firebaseapp.com
       }
 
+      env {
+        name  = "FIREBASE_PROJECT_ID"
+        value = var.project_id
+      }
+
       // Configure explicit email allowlist
       env {
         name  = "ALLOWED_USERS"
-        value = "sina.dadvand@gmail.com,friend@gmail.com"
+        value = "sina.dadvand@gmail.com,crcastillo85@gmail.com"
       }
 
       resources {
@@ -139,7 +144,7 @@ resource "google_cloud_run_v2_service" "soundboard_user_app" {
 
       env {
         name  = "AUDIO_DIR"
-        value = "/mnt/user-audio/audio"
+        value = "/mnt/user-audio"
       }
 
       env {
@@ -149,7 +154,7 @@ resource "google_cloud_run_v2_service" "soundboard_user_app" {
 
       env {
         name  = "ALLOWED_USERS"
-        value = each.value.email
+        value = join(",", distinct([each.value.email, "sina.dadvand@gmail.com"]))
       }
 
       env {
@@ -185,6 +190,11 @@ resource "google_cloud_run_v2_service" "soundboard_user_app" {
       env {
         name  = "FIREBASE_AUTH_DOMAIN"
         value = "${var.project_id}.firebaseapp.com"
+      }
+
+      env {
+        name  = "FIREBASE_PROJECT_ID"
+        value = var.project_id
       }
 
       resources {
